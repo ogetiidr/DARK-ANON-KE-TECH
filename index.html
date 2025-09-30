@@ -1,0 +1,728 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>DARK ANON KE TECH | Underground Hub</title>
+
+<!-- Enhanced styling for ultra-hacker look -->
+<style>
+  :root{
+    --bg:#000;
+    --neon:#00ff66;
+    --neon-2:#00ffd5;
+    --muted:#0f3;
+    --panel:#0b0b0b;
+    --glass: rgba(255,255,255,0.03);
+    --accent: #00ff66;
+  }
+
+  /* Reset & base */
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body {
+    margin:0;
+    padding:0;
+    background: radial-gradient(ellipse at top, rgba(0,0,0,1) 0%, rgba(3,3,3,1) 35%), var(--bg);
+    color:var(--neon);
+    font-family: "Courier New", Courier, monospace;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    overflow-x:hidden;
+  }
+
+  /* matrix rain canvas behind everything */
+  #matrix {
+    position:fixed;
+    inset:0;
+    z-index:0;
+    opacity:0.06;
+    mix-blend-mode:screen;
+    pointer-events:none;
+  }
+
+  /* header */
+  header {
+    position:relative;
+    z-index:2;
+    background:linear-gradient(180deg, rgba(0,0,0,0.65), rgba(0,0,0,0.35));
+    padding:36px 20px;
+    text-align:center;
+    border-bottom:2px solid rgba(0,255,102,0.08);
+    backdrop-filter: blur(4px);
+  }
+  header h1{
+    font-size:48px;
+    margin:0;
+    letter-spacing:2px;
+    color:var(--neon);
+    text-shadow:
+      0 0 8px rgba(0,255,102,0.12),
+      0 0 20px rgba(0,255,102,0.08),
+      0 2px 0 rgba(0,0,0,0.6);
+    display:inline-block;
+    padding:6px 18px;
+    border-radius:8px;
+    border:1px solid rgba(0,255,102,0.06);
+    background: linear-gradient(90deg, rgba(0,0,0,0.45), rgba(0,0,0,0.25));
+  }
+  header p{ margin:8px 0 0; color:#bfffc7; opacity:0.85; font-size:15px; }
+
+  /* nav */
+  nav {
+    position:relative;
+    z-index:2;
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    justify-content:center;
+    background:transparent;
+    padding:12px 20px;
+    border-bottom:1px dashed rgba(0,255,102,0.04);
+  }
+  nav a{
+    color:var(--neon);
+    text-decoration:none;
+    margin:0 8px;
+    font-weight:700;
+    padding:8px 10px;
+    border-radius:6px;
+    transition:all .18s ease;
+    opacity:0.95;
+    border:1px solid transparent;
+  }
+  nav a:hover{
+    transform:translateY(-3px);
+    box-shadow:0 6px 20px rgba(0,255,102,0.04);
+    border-color: rgba(0,255,102,0.08);
+    background:linear-gradient(90deg, rgba(0,0,0,0.55), rgba(0,0,0,0.25));
+  }
+
+  /* page container sections */
+  section {
+    position:relative;
+    z-index:2;
+    padding:36px 18px;
+    max-width:1100px;
+    margin:20px auto;
+  }
+  section h2{
+    color:var(--neon-2);
+    margin:0 0 12px 0;
+    font-size:20px;
+    border-bottom:1px solid rgba(0,255,102,0.06);
+    padding-bottom:8px;
+  }
+
+  /* warning */
+  .warning {
+    background:linear-gradient(90deg, rgba(255,0,0,0.12), rgba(150,0,0,0.06));
+    color:#fff;
+    padding:18px;
+    margin:8px 0 0;
+    border-radius:8px;
+    border:1px solid rgba(255,0,0,0.08);
+    font-weight:700;
+    text-align:center;
+  }
+
+  /* service items */
+  .service-item {
+    margin:14px 0;
+    padding:14px;
+    border:1px solid rgba(0,255,102,0.06);
+    background: linear-gradient(180deg, rgba(8,8,8,0.85), rgba(10,10,10,0.7));
+    border-radius:8px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .service-item:hover{
+    transform:translateY(-6px) scale(1.01);
+    box-shadow:0 10px 30px rgba(0,255,102,0.03);
+    border-color: rgba(0,255,102,0.12);
+  }
+  .service-item h3{ margin:0; color:var(--neon-2); font-size:16px; }
+  .service-item p{ margin:0; color:#bfffc7; opacity:0.9; font-size:13px; }
+
+  .service-item button {
+    background:transparent;
+    color:var(--neon);
+    border:1px solid rgba(0,255,102,0.12);
+    padding:10px 16px;
+    cursor:pointer;
+    border-radius:6px;
+    transition: all .12s ease;
+    font-family:"Courier New", monospace;
+  }
+  .service-item button:hover{
+    transform:translateY(-3px);
+    box-shadow: 0 10px 30px rgba(0,255,102,0.06), inset 0 0 22px rgba(0,255,102,0.02);
+    background:linear-gradient(90deg, rgba(0,255,102,0.02), rgba(0,255,102,0.01));
+  }
+
+  /* More services toggle & hidden area */
+  .btn-more {
+    display:inline-block;
+    margin:16px 0 0;
+    padding:10px 18px;
+    border:1px solid rgba(0,255,102,0.12);
+    background:transparent;
+    color:var(--neon);
+    cursor:pointer;
+    border-radius:8px;
+    font-weight:700;
+  }
+  .more-services { display:none; margin-top:12px; }
+
+  /* features grid */
+  .features-grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(260px,1fr));
+    gap:12px;
+    margin-top:12px;
+  }
+  .feature-card {
+    padding:12px;
+    border-radius:8px;
+    border:1px solid rgba(0,255,102,0.06);
+    background:linear-gradient(180deg, rgba(6,6,6,0.85), rgba(10,10,10,0.6));
+  }
+  .feature-card h4{ margin:6px 0; color:var(--neon-2); font-size:15px }
+  .feature-card p{ margin:0; color:#bfffc7; font-size:13px; opacity:0.95 }
+
+  /* terminal */
+  .terminal {
+    background:linear-gradient(180deg, rgba(0,0,0,0.9), rgba(3,3,3,0.92));
+    color:#0f0;
+    padding:20px;
+    margin-top:22px;
+    border-radius:8px;
+    border:1px solid rgba(0,255,102,0.06);
+    font-size:13px;
+    height:220px;
+    overflow:auto;
+    box-shadow: 0 12px 30px rgba(0,255,102,0.02);
+    position:relative;
+  }
+  .terminal .line{ display:block; line-height:1.45; opacity:0.95; }
+
+  /* login panel */
+  .login-panel {
+    background:linear-gradient(180deg, rgba(8,8,8,0.92), rgba(14,14,14,0.7));
+    padding:18px;
+    border:1px solid rgba(0,255,102,0.06);
+    margin-top:18px;
+    border-radius:8px;
+    max-width:420px;
+  }
+  .login-panel input{
+    width:100%;
+    padding:10px;
+    margin:8px 0;
+    border:1px solid rgba(0,255,102,0.08);
+    background:transparent;
+    color:var(--neon);
+    border-radius:6px;
+  }
+  .login-panel button{
+    display:block;
+    width:100%;
+    padding:10px;
+    margin-top:6px;
+    border-radius:6px;
+    background:linear-gradient(90deg, rgba(0,255,102,0.02), rgba(0,255,102,0.01));
+    color:var(--neon);
+    border:1px solid rgba(0,255,102,0.12);
+    cursor:pointer;
+  }
+  .login-panel button:hover{ transform:translateY(-3px); }
+
+  /* footer */
+  footer {
+    text-align:center;
+    padding:22px;
+    color:#9fffbf;
+    border-top:1px solid rgba(0,255,102,0.04);
+    margin-top:30px;
+  }
+
+  /* neon flicker animation for header */
+  @keyframes flicker {
+    0%{opacity:1; text-shadow:0 0 8px rgba(0,255,102,0.6)}
+    5%{opacity:0.9; text-shadow:none}
+    12%{opacity:1; text-shadow:0 0 14px rgba(0,255,102,0.9)}
+    18%{opacity:0.95; text-shadow:0 0 6px rgba(0,255,102,0.5)}
+    100%{opacity:1}
+  }
+  header h1{ animation:flicker 3.5s linear infinite }
+
+  /* subtle floating glow behind header */
+  header:after{
+    content:"";
+    position:absolute;
+    left:50%;
+    transform:translateX(-50%);
+    bottom:-18px;
+    width:760px;
+    height:60px;
+    filter: blur(40px);
+    background: radial-gradient(closest-side, rgba(0,255,102,0.07), transparent);
+    z-index:1;
+    pointer-events:none;
+  }
+
+  /* small screens */
+  @media (max-width:720px){
+    header h1{ font-size:28px }
+    section{ padding:18px 12px }
+    .service-item{ flex-direction:column; align-items:flex-start; }
+    nav{ gap:6px; padding:10px; }
+    nav a{ font-size:13px }
+  }
+</style>
+</head>
+
+<body>
+  <!-- matrix rain background canvas -->
+  <canvas id="matrix"></canvas>
+
+  <header>
+    <h1>⚡ DARK ANON KE TECH ⚡</h1>
+    <p>Elite Underground Hacker Portal</p>
+  </header>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="#">About</a>
+    <a href="vpn.html">VPN</a>
+    <a href="foreign-numbers.html">Foreign Numbers</a>
+    <a href="socialmedia.html">Social Media Boosting</a>
+    <a href="botdeployment.html">Bot Deployment</a>
+    <a href="moddedapps.html">Modded Apps</a>
+    <a href="hackertools.html">Hacker Tools</a>
+    <a href="exploits.html">Exploits</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="services.html">Services</a>
+  </nav>
+
+  <section>
+    <div class="warning">
+      ⚠️ Unauthorized Access is Prohibited! <br>
+      All activities are monitored.
+    </div>
+  </section>
+
+  <section>
+    <h2>About Us</h2>
+    <p>
+      Welcome to <strong>DARK ANON KE TECH</strong> -- the underground system where digital warriors unlock power.
+      This is not a site for the weak; only elites may proceed.
+    </p>
+  </section>
+
+  <section>
+    <h2>Services We Offer</h2>
+
+    <div class="service-item">
+      <div>
+        <h3>VPN (Internet) 🌍</h3>
+        <p>High-speed, multi-region VPN access with leak protection.</p>
+      </div>
+      <div><button onclick="window.location.href='vpn.html'">Enter VPN Portal</button></div>
+    </div>
+
+    <div class="service-item">
+      <div>
+        <h3>Foreign Numbers 📱</h3>
+        <p>Temporary and long-term numbers for verification and privacy.</p>
+      </div>
+      <div><button onclick="window.location.href='foreign-numbers.html'">Get Numbers</button></div>
+    </div>
+
+    <div class="service-item">
+      <div>
+        <h3>Social Media Boosting 📢</h3>
+        <p>Safe, compliance-minded boosting to grow accounts.</p>
+      </div>
+      <div><button onclick="window.location.href='socialmedia.html'">Boost Now</button></div>
+    </div>
+
+    <div class="service-item">
+      <div>
+        <h3>Bot Deployment 🤖</h3>
+        <p>Deploy and manage bots for allowed automation and testing.</p>
+      </div>
+      <div><button onclick="window.location.href='botdeployment.html'">Deploy Bot</button></div>
+    </div>
+
+    <div class="service-item">
+      <div>
+        <h3>Modded Apps ⚡</h3>
+        <p>Curated modded clients & custom builds for testing (use responsibly).</p>
+      </div>
+      <div><button onclick="window.location.href='moddedapps.html'">Access Apps</button></div>
+    </div>
+
+    <div class="service-item">
+      <div>
+        <h3>Hacker Tools 🛠️</h3>
+        <p>Toolkits and utilities for research and defensive ops.</p>
+      </div>
+      <div><button onclick="window.location.href='hackertools.html'">Open Tools</button></div>
+    </div>
+
+    <div class="service-item">
+      <div>
+        <h3>Exploits 💻</h3>
+        <p>Vulnerability info (for authorized testing & patching).</p>
+      </div>
+      <div><button onclick="window.location.href='exploits.html'">View Exploits</button></div>
+    </div>
+
+    <!-- More Services toggle button -->
+    <button id="toggleMore" class="btn-more">More Services ▾</button>
+
+    <!-- Hidden expanded services -->
+    <div id="moreServices" class="more-services" aria-hidden="true">
+      <div class="service-item">
+        <div>
+          <h3>Proxy Access & Rotators 🧭</h3>
+          <p>High-anonymity proxy endpoints & rotation solutions for privacy-focused browsing.</p>
+        </div>
+        <div><button onclick="window.location.href='proxy.html'">Open Proxy</button></div>
+      </div>
+
+      <div class="service-item">
+        <div>
+          <h3>VPN Config Generator 🔧</h3>
+          <p>Pre-built configs for multiple platforms (OpenVPN / WireGuard / IKEv2).</p>
+        </div>
+        <div><button onclick="window.location.href='vpn-configs.html'">Get Configs</button></div>
+      </div>
+
+      <div class="service-item">
+        <div>
+          <h3>Secure File Transfer 🗂️</h3>
+          <p>Encrypted transfer service for sensitive files and secure sharing links.</p>
+        </div>
+        <div><button onclick="window.location.href='sft.html'">Transfer Files</button></div>
+      </div>
+
+      <div class="service-item">
+        <div>
+          <h3>Anonymous Email Relay ✉️</h3>
+          <p>Disposable and long-term anonymous mail relays with strict privacy policies.</p>
+        </div>
+        <div><button onclick="window.location.href='anon-email.html'">Create Email</button></div>
+      </div>
+
+      <div class="service-item">
+        <div>
+          <h3>SSH & Remote Access Manager 🔐</h3>
+          <p>Managed SSH accounts and secure remote access controls for authorized work.</p>
+        </div>
+        <div><button onclick="window.location.href='ssh.html'">Manage SSH</button></div>
+      </div>
+
+      <div class="service-item">
+        <div>
+          <h3>Secure Shell / Key Manager 🗝️</h3>
+          <p>Key generation and safe key storage solutions for devops & security teams.</p>
+        </div>
+        <div><button onclick="window.location.href='keys.html'">Key Manager</button></div>
+      </div>
+
+      <div class="service-item">
+        <div>
+          <h3>Penetration Testing Toolkit (authorized use only) 🧪</h3>
+          <p>Tools and scanners for security professionals to test their own systems.</p>
+        </div>
+        <div><button onclick="window.location.href='pentest.html'">Open Toolkit</button></div>
+      </div>
+
+      <div class="service-item">
+        <div>
+          <h3>Privacy Audit & Hardening 📋</h3>
+          <p>Site and client audits to improve privacy posture and reduce fingerprinting.</p>
+        </div>
+        <div><button onclick="window.location.href='audit.html'">Request Audit</button></div>
+      </div>
+
+      <div class="service-item">
+        <div>
+          <h3>Threat Intelligence Feed 🔎</h3>
+          <p>Curated, non-actionable threat reports and signals for defensive teams.</p>
+        </div>
+        <div><button onclick="window.location.href='threat.html'">View Feeds</button></div>
+      </div>
+
+      <div class="service-item">
+        <div>
+          <h3>Network Monitoring Dashboard 📈</h3>
+          <p>Visualization and alerting dashboard for network health and anomalies.</p>
+        </div>
+        <div><button onclick="window.location.href='monitor.html'">Open Dashboard</button></div>
+      </div>
+
+      <div class="service-item">
+        <div>
+          <h3>Encrypted Backups & Vault 🗃️</h3>
+          <p>Secure encrypted storage for backups and critical documents.</p>
+        </div>
+        <div><button onclick="window.location.href='backup.html'">Open Vault</button></div>
+      </div>
+
+      <div class="service-item">
+        <div>
+          <h3>Sandbox Analysis Environment (research use) 🔬</h3>
+          <p>Isolated environment for safe testing and analysis of suspicious artifacts.</p>
+        </div>
+        <div><button onclick="window.location.href='sandbox.html'">Open Sandbox</button></div>
+      </div>
+
+      <div class="service-item">
+        <div>
+          <h3>Two-Factor Auth Services (2FA) ✔️</h3>
+          <p>2FA provisioning and management integrations for stronger account security.</p>
+        </div>
+        <div><button onclick="window.location.href='2fa.html'">Manage 2FA</button></div>
+      </div>
+
+      <div class="service-item">
+        <div>
+          <h3>Secure API Proxies & Rate Controllers ⚙️</h3>
+          <p>Proxy layers to protect and throttle public APIs and endpoints.</p>
+        </div>
+        <div><button onclick="window.location.href='api-proxy.html'">Open API Proxy</button></div>
+      </div>
+
+      <div class="service-item">
+        <div>
+          <h3>Custom Tool Builds & Consultancy 🧭</h3>
+          <p>Bespoke software builds and security consulting for legit needs.</p>
+        </div>
+        <div><button onclick="window.location.href='consult.html'">Contact Consultancy</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Hacker Features</h2>
+
+    <div class="features-grid">
+      <div class="feature-card">
+        <h4>Anonymous Browsing 🕶️</h4>
+        <p>Multi-hop routing, leak protection, and strict DNS privacy for stealthy browsing.</p>
+      </div>
+
+      <div class="feature-card">
+        <h4>Encrypted Chat 💬</h4>
+        <p>End-to-end encrypted messaging with ephemeral messages and forward secrecy.</p>
+      </div>
+
+      <div class="feature-card">
+        <h4>Penetration Testing Toolkit (research) ⚔️</h4>
+        <p>Scanning, reconnaissance, and reporting tools for authorized security assessments.</p>
+      </div>
+
+      <div class="feature-card">
+        <h4>Traffic Obfuscation & Fingerprint Defense 🎭</h4>
+        <p>Techniques and config presets to reduce browser and network fingerprinting.</p>
+      </div>
+
+      <div class="feature-card">
+        <h4>Multi-platform VPN Suite 📡</h4>
+        <p>WireGuard / OpenVPN / IKEv2 presets with easy installers for major OS.</p>
+      </div>
+
+      <div class="feature-card">
+        <h4>Key Management & Encryption Suite 🔐</h4>
+        <p>Strong crypto primitives, key rotation, and secure storage patterns.</p>
+      </div>
+
+      <div class="feature-card">
+        <h4>Secure File Transfer & Backups 🗄️</h4>
+        <p>Zero-knowledge encrypted uploads and scheduled backup workflows.</p>
+      </div>
+
+      <div class="feature-card">
+        <h4>Sandbox Analysis Environment 🔬</h4>
+        <p>Isolated VMs for safe analysis of unknown binaries and network captures.</p>
+      </div>
+
+      <div class="feature-card">
+        <h4>Network Monitoring & Alerts 🚨</h4>
+        <p>Real-time analytics, anomaly detection, and alert pipelines for defenders.</p>
+      </div>
+
+      <div class="feature-card">
+        <h4>Secure DevOps Tools 🧩</h4>
+        <p>Guides and scripts for secure deployments, secrets handling, and CI hardening.</p>
+      </div>
+
+      <div class="feature-card">
+        <h4>Privacy Audit & Hardening Services 📋</h4>
+        <p>Expert review of systems and step-by-step hardening recommendations.</p>
+      </div>
+
+      <div class="feature-card">
+        <h4>Threat Intelligence & Contextual Feeds 🔎</h4>
+        <p>Non-actionable intelligence focused on awareness and defense readiness.</p>
+      </div>
+
+      <div class="feature-card">
+        <h4>Stealth Mode UI & Alerts 🕵️</h4>
+        <p>Quick-hide UI, minimal traces, and local logging controls for privacy.</p>
+      </div>
+
+      <div class="feature-card">
+        <h4>Device Hardening Profiles 📱💻</h4>
+        <p>Pre-built hardening profiles for Windows, Linux, macOS, and Android.</p>
+      </div>
+
+      <div class="feature-card">
+        <h4>Encrypted Collaboration Spaces 🤝</h4>
+        <p>Rooms with ephemeral file sharing, secure notes, and project-level keys.</p>
+      </div>
+
+      <div class="feature-card">
+        <h4>Developer Sandbox & SDK 🔧</h4>
+        <p>SDKs and safe toolkits for building privacy-first apps and services.</p>
+      </div>
+
+      <div class="feature-card">
+        <h4>Operational Playbooks & Guides 📚</h4>
+        <p>Step-by-step defensive playbooks for incident response and privacy ops.</p>
+      </div>
+
+      <div class="feature-card">
+        <h4>Consulting & Training 🎓</h4>
+        <p>Security training modules, workshops, and one-on-one consultations.</p>
+      </div>
+
+      <div class="feature-card">
+        <h4>Compliance & Risk Assessment ✅</h4>
+        <p>Help aligning privacy practices with laws and corporate risk policies.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Live Terminal</h2>
+    <div class="terminal" id="terminal">
+      <span class="line">&gt; Initializing system... </span>
+      <span class="line">&gt; Scanning networks... </span>
+      <span class="line">&gt; Bypassing firewalls... </span>
+      <span class="line">&gt; Connection to DARK ANON mainframe... SUCCESS ✔ </span>
+      <span class="line">&gt; Loading tools... ██████████ 100% </span>
+      <span class="line">&gt; Ready for next command. </span>
+    </div>
+  </section>
+
+  <section>
+    <h2>Secure Access</h2>
+    <div class="login-panel">
+      <input type="text" placeholder="Username" aria-label="username">
+      <input type="password" placeholder="Password" aria-label="password">
+      <button>Login</button>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 DARK ANON KE TECH | Underground Systems Active</p>
+  </footer>
+
+  <!-- Scripts: matrix rain, terminal typing, more services toggle -->
+  <script>
+    /* Matrix rain effect (background) */
+    (function(){
+      const c = document.getElementById('matrix');
+      const ctx = c.getContext('2d');
+      let w = c.width = innerWidth;
+      let h = c.height = innerHeight;
+      const cols = Math.floor(w/18);
+      const ypos = Array(cols).fill(0);
+      function matrixFrame(){
+        ctx.fillStyle = 'rgba(0,0,0,0.06)';
+        ctx.fillRect(0,0,w,h);
+        ctx.fillStyle = '#00ff66';
+        ctx.font = '14pt monospace';
+        for(let i=0;i<ypos.length;i++){
+          const text = String.fromCharCode( (Math.random()*33)+0x30 );
+          const x = i*18;
+          ctx.fillText(text, x, ypos[i]*18);
+          if(ypos[i]*18 > h && Math.random() > 0.975) ypos[i]=0;
+          ypos[i]++;
+        }
+      }
+      let matrixInterval = setInterval(matrixFrame, 45);
+      addEventListener('resize', ()=>{ w=c.width=innerWidth; h=c.height=innerHeight; });
+    })();
+
+    /* Terminal typing / shimmer for dynamic feel */
+    (function(){
+      const t = document.getElementById('terminal');
+      const baseLines = [
+        '> Initializing system...',
+        '> Scanning networks...',
+        '> Bypassing firewalls...',
+        '> Connection to DARK ANON mainframe... SUCCESS ✔',
+        '> Loading tools... ██████████ 100%',
+        '> Ready for next command.'
+      ];
+      t.innerHTML = '';
+      let i = 0, lineIndex = 0;
+      function typeLine(text, done){
+        let idx=0;
+        const el = document.createElement('span');
+        el.className = 'line';
+        t.appendChild(el);
+        const int = setInterval(()=>{
+          el.textContent = text.slice(0, idx+1);
+          idx++;
+          t.scrollTop = t.scrollHeight;
+          if(idx === text.length){ clearInterval(int); done(); }
+        }, 18);
+      }
+      function next(){
+        if(lineIndex < baseLines.length){
+          typeLine(baseLines[lineIndex], ()=>{
+            lineIndex++;
+            setTimeout(next, 250);
+          });
+        } else {
+          // loop: remove top line and re-run small animation
+          setTimeout(()=> {
+            t.innerHTML = '';
+            lineIndex = 0;
+            setTimeout(next, 600);
+          }, 1500);
+        }
+      }
+      next();
+    })();
+
+    /* More Services Toggle */
+    (function(){
+      const toggleBtn = document.getElementById('toggleMore');
+      const moreDiv = document.getElementById('moreServices');
+      toggleBtn.addEventListener('click', function(){
+        if(moreDiv.style.display === 'block'){
+          moreDiv.style.display = 'none';
+          moreDiv.setAttribute('aria-hidden','true');
+          toggleBtn.innerText = 'More Services ▾';
+        } else {
+          moreDiv.style.display = 'block';
+          moreDiv.setAttribute('aria-hidden','false');
+          toggleBtn.innerText = 'Hide Extra Services ▴';
+          moreDiv.scrollIntoView({behavior:'smooth'});
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>
